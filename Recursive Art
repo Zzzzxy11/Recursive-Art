@@ -1,0 +1,67 @@
+void setup() {
+  size(900, 900);
+  background(230, 235, 240);
+  noFill();
+
+  Point c = new Point(width/2, height/2);
+  int N = 5;
+  float len = 180;
+
+  snowflake(c, len, N, N);
+}
+
+void snowflake(Point center, float len, int n, int maxN) {
+  if (n <= 0 || len < 2) return;
+
+  float w = map(n, 1, maxN, 0.4, 2.6);
+  float g = map(n, 1, maxN, 175, 35);
+  stroke(g);
+  strokeWeight(w);
+
+  Point[] tips = drawAsterisk(center, len);
+
+  if (n == 1) return;
+
+  float childLen = len / 3.0;
+  for (int i = 0; i < 6; i++) {
+    snowflake(tips[i], childLen, n - 1, maxN);
+  }
+}
+
+Point[] drawAsterisk(Point c, float len) {
+  Point[] tips = new Point[6];
+
+  Point t0 = new Point(c.x + len, c.y);
+  Point t3 = new Point(c.x - len, c.y);
+  line(c.x, c.y, t0.x, t0.y);
+  line(c.x, c.y, t3.x, t3.y);
+  tips[0] = t0;
+  tips[3] = t3;
+
+  float a1 = TWO_PI / 3.0;
+  Point t1 = new Point(c.x + cos(a1) * len, c.y + sin(a1) * len);
+  Point t4 = new Point(c.x - cos(a1) * len, c.y - sin(a1) * len);
+  line(c.x, c.y, t1.x, t1.y);
+  line(c.x, c.y, t4.x, t4.y);
+  tips[1] = t1;
+  tips[4] = t4;
+
+  float a2 = 2.0 * TWO_PI / 3.0;
+  Point t2 = new Point(c.x + cos(a2) * len, c.y + sin(a2) * len);
+  Point t5 = new Point(c.x - cos(a2) * len, c.y - sin(a2) * len);
+  line(c.x, c.y, t2.x, t2.y);
+  line(c.x, c.y, t5.x, t5.y);
+  tips[2] = t2;
+  tips[5] = t5;
+
+  return tips;
+}
+
+class Point {
+  public final float x;
+  public final float y;
+  public Point(float x, float y) {
+    this.x = x;
+    this.y = y;
+  }
+}
